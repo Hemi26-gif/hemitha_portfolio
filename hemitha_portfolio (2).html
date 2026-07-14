@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hemitha I — Data Analyst &amp; AIML Engineer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --paper:#0A0C11;
+  --surface:#14171F;
+  --surface-2:#1B1F29;
+  --ink:#F2F0EA;
+  --ink-soft:#C7CBD3;
+  --muted:#828992;
+  --line:rgba(255,255,255,0.10);
+  --radius:2px;
+
+  /* core brand accent: dark blue + pink + orange trio */
+  --teal:#4C82FF;
+  --teal-deep:#2557D6;
+  --teal-soft:rgba(76,130,255,0.16);
+  --pink:#F0577F;
+  --pink-deep:#D63A64;
+  --pink-soft:rgba(240,87,127,0.16);
+  --orange:#F2954A;
+  --orange-deep:#D6721F;
+  --orange-soft:rgba(242,149,74,0.16);
+
+  /* category palette — rotates through the trio */
+  --c-ops:var(--teal);          --c-ops-soft:var(--teal-soft);
+  --c-frontend:var(--pink);     --c-frontend-soft:var(--pink-soft);
+  --c-programming:var(--orange);--c-programming-soft:var(--orange-soft);
+  --c-database:var(--teal);     --c-database-soft:var(--teal-soft);
+  --c-tools:var(--pink);        --c-tools-soft:var(--pink-soft);
+  --c-libraries:var(--orange);  --c-libraries-soft:var(--orange-soft);
+  --c-soft:var(--teal);         --c-soft-soft:var(--teal-soft);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  line-height:1.6;
+  font-size:16px;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:88px 88px;
+  background-position:-1px -1px;
+  background-attachment:fixed;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important;}
+}
+
+.mono{font-family:'JetBrains Mono',monospace;}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 40px;
+  background:rgba(10,12,17,0.82);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .id{
+  font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15px;
+  letter-spacing:0.02em;
+}
+.topbar nav{display:flex; gap:28px;}
+.topbar nav a{
+  color:var(--ink-soft); text-decoration:none; font-size:13px;
+  font-family:'JetBrains Mono',monospace; letter-spacing:0.02em;
+  padding-bottom:2px; border-bottom:1px solid transparent;
+  transition:color .2s, border-color .2s;
+}
+.topbar nav a:hover{color:var(--teal); border-color:var(--teal);}
+.cta-mail{
+  font-family:'JetBrains Mono',monospace; font-size:12.5px;
+  color:var(--paper); background:var(--ink);
+  padding:8px 14px; border-radius:var(--radius); text-decoration:none;
+  white-space:nowrap;
+  transition:background .2s;
+}
+.cta-mail:hover{background:var(--pink-deep); color:#fff;}
+
+@media (max-width:760px){
+  .topbar nav{display:none;}
+  .topbar{padding:14px 20px;}
+}
+
+/* ---------- hero ---------- */
+.hero{
+  max-width:900px; margin:0 auto; padding:90px 32px 70px;
+  position:relative;
+}
+.hero::before{
+  content:"";
+  position:absolute; top:-40px; right:-120px;
+  width:420px; height:420px;
+  background:radial-gradient(circle, rgba(224,80,124,0.14), rgba(27,58,107,0.12) 45%, transparent 70%);
+  z-index:-1;
+  border-radius:50%;
+}
+.badge{
+  display:inline-flex; align-items:center; gap:7px;
+  font-family:'JetBrains Mono',monospace; font-size:12px;
+  color:var(--teal); background:var(--teal-soft);
+  border:1px solid rgba(76,130,255,0.4);
+  padding:5px 11px; border-radius:20px;
+  margin-bottom:28px;
+  opacity:0; animation:fadeUp .6s ease forwards; animation-delay:.05s;
+}
+.badge svg{width:12px; height:12px;}
+
+.hero h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;
+  font-size:clamp(42px,7vw,72px);
+  letter-spacing:-0.02em;
+  line-height:1.02;
+  background:linear-gradient(100deg, var(--ink) 40%, var(--teal) 75%, var(--pink) 105%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  opacity:0; animation:fadeUp .6s ease forwards; animation-delay:.15s;
+}
+
+.role-line{
+  margin-top:18px;
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:600;
+  font-size:clamp(19px,3vw,26px);
+  color:var(--ink-soft);
+  position:relative;
+  display:inline-block;
+  opacity:0; animation:fadeUp .6s ease forwards; animation-delay:.3s;
+}
+.role-line .highlight{position:relative; z-index:1;}
+.role-line .highlight::before{
+  content:"";
+  position:absolute;
+  left:-4px; right:-4px; bottom:1px;
+  height:0.5em;
+  background:linear-gradient(90deg, var(--pink-soft), var(--teal-soft));
+  border-bottom:2px solid var(--pink);
+  z-index:-1;
+  width:0;
+  animation:sweep 0.9s cubic-bezier(.4,0,.2,1) forwards;
+  animation-delay:1s;
+}
+@keyframes sweep{ to{ width:100%; } }
+@keyframes fadeUp{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+.summary{
+  margin-top:28px;
+  max-width:620px;
+  font-size:16.5px;
+  color:var(--ink-soft);
+  opacity:0; animation:fadeUp .6s ease forwards; animation-delay:.45s;
+}
+
+.contact-tags{
+  margin-top:32px;
+  display:flex; flex-wrap:wrap; gap:10px;
+  opacity:0; animation:fadeUp .6s ease forwards; animation-delay:.6s;
+}
+.contact-tags span, .contact-tags a{
+  font-family:'JetBrains Mono',monospace; font-size:12.5px;
+  color:var(--ink-soft);
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:6px 12px; border-radius:20px;
+  text-decoration:none;
+  transition:border-color .2s, color .2s, transform .2s;
+}
+.contact-tags a:hover{border-color:var(--teal); color:var(--teal); transform:translateY(-1px);}
+
+/* ---------- section framing ---------- */
+section{max-width:900px; margin:0 auto; padding:64px 32px;}
+.section-head{display:flex; align-items:baseline; gap:14px; margin-bottom:36px;}
+.field-tag{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); letter-spacing:0.08em;}
+.section-head h2{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(24px,3.4vw,32px);}
+.divider{height:1px; background:var(--line); max-width:900px; margin:0 auto;}
+
+/* ---------- skills ---------- */
+.skill-group{
+  margin-bottom:22px;
+  padding-left:16px;
+  border-left:3px solid var(--group-color, var(--teal));
+}
+.skill-group .label{
+  font-family:'JetBrains Mono',monospace; font-size:12px;
+  color:var(--group-color, var(--teal)); margin-bottom:10px; letter-spacing:0.03em;
+  font-weight:600;
+}
+.tag-row{display:flex; flex-wrap:wrap; gap:8px;}
+.tag{
+  font-family:'JetBrains Mono',monospace; font-size:12.5px;
+  padding:6px 11px; border-radius:3px;
+  background:var(--group-soft, var(--surface));
+  border:1px solid var(--line);
+  color:var(--ink-soft);
+  opacity:0; transform:translateY(6px);
+  transition:border-color .2s, transform .2s, box-shadow .2s;
+}
+.tag.reveal{animation:tagIn .45s ease forwards;}
+@keyframes tagIn{ to{opacity:1; transform:translateY(0);} }
+.tag:hover{border-color:var(--group-color, var(--teal)); box-shadow:0 0 0 1px var(--group-color, var(--teal)) inset, 0 4px 14px rgba(0,0,0,0.35); transform:translateY(-1px);}
+
+.skill-group.frontend{--group-color:var(--c-frontend); --group-soft:var(--c-frontend-soft);}
+.skill-group.programming{--group-color:var(--c-programming); --group-soft:var(--c-programming-soft);}
+.skill-group.database{--group-color:var(--c-database); --group-soft:var(--c-database-soft);}
+.skill-group.tools{--group-color:var(--c-tools); --group-soft:var(--c-tools-soft);}
+.skill-group.soft{--group-color:var(--c-soft); --group-soft:var(--c-soft-soft);}
+.skill-group.libraries{--group-color:var(--c-libraries); --group-soft:var(--c-libraries-soft);}
+.skill-group.ops{--group-color:var(--c-ops); --group-soft:var(--c-ops-soft);}
+
+/* ---------- record cards (projects/education) ---------- */
+.record{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-left:3px solid var(--line);
+  border-radius:var(--radius);
+  padding:26px 28px;
+  margin-bottom:20px;
+  transition:border-left-color .25s, box-shadow .25s;
+}
+.record:hover{border-left-color:var(--accent, var(--teal)); box-shadow:0 10px 30px rgba(0,0,0,0.45);}
+.record-top{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px 20px; margin-bottom:14px;}
+.record-top h3{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:18.5px;}
+.record-top .period{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); white-space:nowrap; padding-top:3px;}
+.field-row{display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; align-items:center;}
+.field-row .k{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); letter-spacing:0.05em; padding-top:2px;}
+.stack-tag{
+  font-family:'JetBrains Mono',monospace; font-size:11.5px;
+  background:var(--accent-soft, var(--teal-soft)); color:var(--accent, var(--teal));
+  padding:3px 9px; border-radius:12px;
+}
+a.stack-tag{text-decoration:none; transition:background .2s;}
+a.stack-tag:hover{background:var(--accent, var(--teal)); color:#fff;}
+.record ul{padding-left:18px; color:var(--ink-soft); font-size:14.5px;}
+.record li{margin-bottom:6px;}
+
+.record.p1{--accent:var(--c-programming); --accent-soft:var(--c-programming-soft);}
+.record.p2{--accent:var(--c-database); --accent-soft:var(--c-database-soft);}
+.record.p3{--accent:var(--c-frontend); --accent-soft:var(--c-frontend-soft);}
+.record.p4{--accent:var(--c-libraries); --accent-soft:var(--c-libraries-soft);}
+
+/* ---------- education ---------- */
+.edu-record{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;}
+.edu-left h3{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:17px;}
+.edu-left .sub{color:var(--ink-soft); font-size:14px; margin-top:3px;}
+.edu-right{text-align:right; font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--muted);}
+.edu-right .score{color:var(--teal); font-weight:600; font-size:14px; display:block; margin-top:4px;}
+
+/* ---------- certifications ---------- */
+.cert-list{display:flex; flex-direction:column; gap:0;}
+.cert-item{display:flex; justify-content:space-between; align-items:center; gap:16px; padding:16px 4px; border-bottom:1px solid var(--line); flex-wrap:wrap;}
+.cert-item:first-child{border-top:1px solid var(--line);}
+.cert-item .dot{width:8px; height:8px; border-radius:50%; background:var(--dot,var(--teal)); display:inline-block; margin-right:10px;}
+.cert-item .name{font-size:15px; font-weight:500;}
+.cert-item .issuer{color:var(--muted); font-size:13px; margin-top:2px;}
+.cert-item .date{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); white-space:nowrap;}
+
+/* ---------- footer ---------- */
+footer{max-width:900px; margin:0 auto; padding:70px 32px 90px; text-align:center;}
+footer h2{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(26px,4vw,36px); margin-bottom:16px;}
+footer p{color:var(--ink-soft); max-width:480px; margin:0 auto 30px;}
+.footer-cta{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:'JetBrains Mono',monospace; font-size:13.5px;
+  background:linear-gradient(100deg, var(--teal-deep), var(--pink-deep));
+  color:#fff;
+  padding:13px 24px; border-radius:3px; text-decoration:none;
+  transition:opacity .2s;
+}
+.footer-cta:hover{opacity:0.88;}
+.footer-links{margin-top:34px; display:flex; justify-content:center; gap:22px; font-family:'JetBrains Mono',monospace; font-size:12.5px;}
+.footer-links a{color:var(--muted); text-decoration:none; border-bottom:1px solid transparent;}
+.footer-links a:hover{color:var(--teal); border-color:var(--teal);}
+.footer-note{margin-top:50px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted);}
+
+a:focus-visible, button:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="id mono">HEMITHA_I</div>
+  <nav>
+    <a href="#skills">skills</a>
+    <a href="#projects">projects</a>
+    <a href="#education">education</a>
+    <a href="#certifications">certifications</a>
+  </nav>
+  <a class="cta-mail" href="mailto:hemitha2601@gmail.com">Email →</a>
+</div>
+
+<section class="hero">
+  <div class="badge">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l6 6L20 6"/></svg>
+    RECORD STATUS: OPEN TO OPPORTUNITIES
+  </div>
+  <h1>Hemitha I</h1>
+  <div class="role-line"><span class="highlight">Data Analyst &amp; AIML Engineer</span></div>
+  <p class="summary">
+    Recent Computer Science Engineering graduate with a strong foundation in data analysis, statistics, and
+    software development. Skilled in Python, SQL, and modern web technologies, with hands-on experience
+    building data-driven applications and turning raw data into actionable business decisions.
+  </p>
+  <div class="contact-tags">
+    <span>📍 Ramanathapuram, Tamil Nadu, India</span>
+    <a href="tel:+919363258144">+91 93632 58144</a>
+    <a href="mailto:hemitha2601@gmail.com">hemitha2601@gmail.com</a>
+    <a href="https://www.linkedin.com/in/hemitha-ilangovan-425b4b292/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/Hemi26-gif/" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="skills">
+  <div class="section-head">
+    <span class="field-tag">01 / SKILL SET</span>
+    <h2>Tagged &amp; categorized</h2>
+  </div>
+
+  <div class="skill-group ops">
+    <div class="label">DATA LABELING &amp; AI OPERATIONS</div>
+    <div class="tag-row">
+      <span class="tag">Multi-Modal Labeling (Text, Image, Audio, Video)</span>
+      <span class="tag">Human Insight Data Generation</span>
+      <span class="tag">Guideline-Based Task Execution</span>
+      <span class="tag">Confidentiality &amp; Data Privacy</span>
+      <span class="tag">Root Cause &amp; Error Pattern Analysis</span>
+      <span class="tag">Ambiguous-Information Judgment</span>
+      <span class="tag">SOP &amp; Process Improvement</span>
+      <span class="tag">Stakeholder Relationship Management</span>
+      <span class="tag">Business Writing &amp; Reporting</span>
+      <span class="tag">Advanced Reading Comprehension</span>
+      <span class="tag">Multi-Source Research &amp; Synthesis</span>
+      <span class="tag">MS Office Suite (Advanced)</span>
+    </div>
+  </div>
+
+  <div class="skill-group frontend">
+    <div class="label">FRONTEND</div>
+    <div class="tag-row">
+      <span class="tag">React JS</span>
+      <span class="tag">HTML</span>
+      <span class="tag">CSS</span>
+    </div>
+  </div>
+
+  <div class="skill-group programming">
+    <div class="label">PROGRAMMING</div>
+    <div class="tag-row">
+      <span class="tag">C</span>
+      <span class="tag">Python</span>
+      <span class="tag">Java</span>
+    </div>
+  </div>
+
+  <div class="skill-group database">
+    <div class="label">DATABASE &amp; BI</div>
+    <div class="tag-row">
+      <span class="tag">SQL</span>
+      <span class="tag">Excel</span>
+      <span class="tag">Power BI</span>
+    </div>
+  </div>
+
+  <div class="skill-group tools">
+    <div class="label">TOOLS</div>
+    <div class="tag-row">
+      <span class="tag">Git / GitHub</span>
+      <span class="tag">VS Code</span>
+    </div>
+  </div>
+
+  <div class="skill-group libraries">
+    <div class="label">LIBRARIES</div>
+    <div class="tag-row">
+      <span class="tag">NumPy</span>
+      <span class="tag">pandas</span>
+      <span class="tag">Matplotlib</span>
+    </div>
+  </div>
+
+  <div class="skill-group soft">
+    <div class="label">SOFT SKILLS</div>
+    <div class="tag-row">
+      <span class="tag">Communication</span>
+      <span class="tag">Team Work</span>
+      <span class="tag">Analytical Thinking</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="projects">
+  <div class="section-head">
+    <span class="field-tag">02 / PROJECT RECORDS</span>
+    <h2>Reviewed in detail</h2>
+  </div>
+
+  <div class="record p1">
+    <div class="record-top">
+      <h3>ML-Based Financial Fraud Detection System</h3>
+      <span class="period">NOV 2025 – MAR 2026</span>
+    </div>
+    <div class="field-row">
+      <span class="k">STACK</span>
+      <span class="stack-tag">Random Forest</span>
+      <span class="stack-tag">Jaya Optimization</span>
+      <span class="stack-tag">Python</span>
+      <span class="stack-tag">SQL</span>
+    </div>
+    <div class="field-row">
+      <span class="k">REPO</span>
+      <a class="stack-tag" href="https://github.com/Hemi26-gif/fraud-detection" target="_blank" rel="noopener">github.com/Hemi26-gif/fraud-detection ↗</a>
+    </div>
+    <ul>
+      <li>Developed a fraud detection system using Random Forest and the Jaya optimization algorithm to classify financial transactions as fraudulent or legitimate.</li>
+      <li>Implemented a Python-based machine learning model with SQL dataset analysis and integrated real-time email alerts for suspicious transactions.</li>
+    </ul>
+  </div>
+
+  <div class="record p2">
+    <div class="record-top">
+      <h3>Customer Behavior Analysis &amp; Sales Forecasting</h3>
+      <span class="period">AUG 2025 – OCT 2025</span>
+    </div>
+    <div class="field-row">
+      <span class="k">STACK</span>
+      <span class="stack-tag">Python</span>
+      <span class="stack-tag">Pandas</span>
+      <span class="stack-tag">NumPy</span>
+      <span class="stack-tag">Power BI</span>
+    </div>
+    <ul>
+      <li>Collected historical sales and customer data, cleaned and analyzed it using Python (Pandas, NumPy), and performed exploratory data analysis with trends visualized in Matplotlib and Power BI.</li>
+      <li>Applied clustering for customer segmentation and built a sales forecasting model using machine-learning techniques, presenting insights through dashboards and reports.</li>
+    </ul>
+  </div>
+
+  <div class="record p3">
+    <div class="record-top">
+      <h3>FoundIt — React Website</h3>
+      <span class="period">JAN 2025 – FEB 2025</span>
+    </div>
+    <div class="field-row">
+      <span class="k">STACK</span>
+      <span class="stack-tag">React JS</span>
+    </div>
+    <div class="field-row">
+      <span class="k">REPO</span>
+      <a class="stack-tag" href="https://github.com/Hemi26-gif/Foundit_Frontend" target="_blank" rel="noopener">github.com/Hemi26-gif/Foundit_Frontend ↗</a>
+    </div>
+    <ul>
+      <li>Designed and deployed a responsive frontend website using React.js, with reusable components and modern UI practices.</li>
+      <li>Optimized layout for cross-browser and mobile compatibility.</li>
+    </ul>
+  </div>
+
+  <div class="record p4">
+    <div class="record-top">
+      <h3>Web Application for Green Market</h3>
+      <span class="period">MAR 2024 – JUL 2024</span>
+    </div>
+    <div class="field-row">
+      <span class="k">STACK</span>
+      <span class="stack-tag">React JS</span>
+      <span class="stack-tag">ML Concepts</span>
+    </div>
+    <ul>
+      <li>Developed a React-based web application for agricultural product e-commerce, with frontend components for product listing and user interaction.</li>
+      <li>Designed a responsive UI to improve accessibility across devices, incorporating machine-learning concepts for crop detection features.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="education">
+  <div class="section-head">
+    <span class="field-tag">03 / EDUCATION</span>
+    <h2>Verified credentials</h2>
+  </div>
+
+  <div class="record edu-record">
+    <div class="edu-left">
+      <h3>Dr. N. G. P. Institute of Technology, Coimbatore</h3>
+      <div class="sub">B.E., Computer Science and Engineering</div>
+    </div>
+    <div class="edu-right">
+      NOV 2022 – MAR 2026
+      <span class="score">CGPA 8.13 / 10</span>
+    </div>
+  </div>
+
+  <div class="record edu-record">
+    <div class="edu-left">
+      <h3>Velumanickam Matric Higher Secondary School</h3>
+      <div class="sub">HSC, Ramanathapuram</div>
+    </div>
+    <div class="edu-right">
+      JUN 2021 – MAY 2022
+      <span class="score">88%</span>
+    </div>
+  </div>
+
+  <div class="record edu-record">
+    <div class="edu-left">
+      <h3>National Academy Matric Higher Secondary School</h3>
+      <div class="sub">SSLC, Ramanathapuram</div>
+    </div>
+    <div class="edu-right">
+      JUN 2019 – APR 2020
+      <span class="score">94.8%</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="certifications">
+  <div class="section-head">
+    <span class="field-tag">04 / CERTIFICATIONS</span>
+    <h2>Logged &amp; dated</h2>
+  </div>
+  <div class="cert-list">
+    <div class="cert-item">
+      <div><span class="dot" style="--dot:var(--c-frontend)"></span><span class="name">Microsoft Azure Fundamentals</span>
+        <div class="issuer" style="margin-left:18px;">Pinesphere</div></div>
+      <div class="date">FEB 2026</div>
+    </div>
+    <div class="cert-item">
+      <div><span class="dot" style="--dot:var(--c-programming)"></span><span class="name">IBM SkillsBuild: AI Fundamentals</span>
+        <div class="issuer" style="margin-left:18px;">IBM</div></div>
+      <div class="date">MAR 2024</div>
+    </div>
+    <div class="cert-item">
+      <div><span class="dot" style="--dot:var(--c-database)"></span><span class="name">Excel: Beginners to Advanced</span>
+        <div class="issuer" style="margin-left:18px;">Great Learning</div></div>
+      <div class="date">AUG 2024</div>
+    </div>
+    <div class="cert-item">
+      <div><span class="dot" style="--dot:var(--c-tools)"></span><span class="name">Introduction to Industry 4.0 and Industrial IoT (Elite)</span>
+        <div class="issuer" style="margin-left:18px;">NPTEL Swayam</div></div>
+      <div class="date">OCT 2024</div>
+    </div>
+    <div class="cert-item">
+      <div><span class="dot" style="--dot:var(--c-libraries)"></span><span class="name">Intel GenAI Workshop</span>
+        <div class="issuer" style="margin-left:18px;">Sri Krishna College of Technology</div></div>
+      <div class="date">NOV 2025</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h2>Ready for review.</h2>
+  <p>Every record here was checked the way I check data — for accuracy, consistency, and no missed edge cases.</p>
+  <a class="footer-cta" href="mailto:hemitha2601@gmail.com">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg>
+    Email Hemitha
+  </a>
+  <div class="footer-links">
+    <a href="tel:+919363258144">+91 93632 58144</a>
+    <a href="https://www.linkedin.com/in/hemitha-ilangovan-425b4b292/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/Hemi26-gif/" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <div class="footer-note mono">RAMANATHAPURAM, TAMIL NADU, INDIA</div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach((entry)=>{
+      if(entry.isIntersecting){
+        const els = entry.target.querySelectorAll('.tag');
+        els.forEach((el,idx)=>{
+          el.style.animationDelay = (idx*35)+'ms';
+          el.classList.add('reveal');
+        });
+        io.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.2});
+  document.querySelectorAll('.skill-group').forEach(g=>io.observe(g));
+</script>
+
+</body>
+</html>
